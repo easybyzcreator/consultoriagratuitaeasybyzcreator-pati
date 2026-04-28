@@ -1,0 +1,30 @@
+{
+  "entities": {
+    "consultation": {
+      "title": "Consultation",
+      "description": "A scheduled free consultation booking.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "description": "Client's full name" },
+        "email": { "type": "string", "format": "email", "description": "Client's email address" },
+        "whatsapp": { "type": "string", "description": "WhatsApp contact number" },
+        "instagram": { "type": "string", "description": "Instagram handle" },
+        "birthDate": { "type": "string", "format": "date", "description": "Client's birth date" },
+        "city": { "type": "string", "description": "Client's city" },
+        "state": { "type": "string", "description": "Client's state" },
+        "country": { "type": "string", "description": "Client's country" },
+        "scheduledAt": { "type": "string", "format": "date-time", "description": "ISO timestamp of the appointment" },
+        "duration": { "type": "number", "description": "Duration in minutes (e.g., 30)" },
+        "clientTimezone": { "type": "string", "description": "Client's IANA timezone ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the booking was made" }
+      },
+      "required": ["fullName", "whatsapp", "scheduledAt", "clientTimezone", "createdAt"]
+    }
+  },
+  "firestore": {
+    "consultations": {
+      "schema": "consultation",
+      "description": "Collection of all scheduled consultations."
+    }
+  }
+}
